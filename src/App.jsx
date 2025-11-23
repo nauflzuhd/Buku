@@ -100,7 +100,7 @@ const Dashboard = ({ books, onAddBook, onUpdateBook, onDeleteBook }) => {
               <input className="form-input" name="author" value={formData.author} onChange={handleChange} placeholder="Nama penulis" />
             </div>
             <div className="form-group">
-              <label>Tanggal Publikasi (YYYY-MM-DD)</label>
+              <label>Tanggal Publikasi (DD-MM-YYYY)</label>
               <input className="form-input" type="date" name="year" value={formData.year} onChange={handleChange} />
             </div>
              <div className="form-group">
