@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #0891b2;
+  --primary-hover: #0e7490;
+  --danger-color: #ef4444;
+  --background-body: #f0f4f8;
+  --card-bg: #ffffff;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-body);
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Container Utama */
+.app-container {
+  width: 100%;
+  max-width: 800px; 
+  margin: 40px 20px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+/* Layout Utama */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Card Styling */
+.card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.card-header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--background-body);
+  text-align: center;
+}
+
+.card-header h2 { margin: 0; font-size: 1.25rem; }
+
+/* Form Styling */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  background: #f8fafc;
+  color: #000000 !important;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Button Styling */
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; flex: 1; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary { background: transparent; border: 2px solid var(--border-color); color: var(--text-muted); }
+
+/* List Styling (Tabel Buku) */
+.book-list-container { display: flex; flex-direction: column; gap: 15px; }
+
+/* Header List */
+.list-headers {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 100px;
+  padding: 0 20px;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Item Buku */
+.book-item {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 100px; /* Kolom harus sama dengan header */
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s;
+}
+
+.book-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-color);
+}
+
+.book-info h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.book-meta { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Actions Buttons */
+.action-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+
+.btn-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; background: #f1f5f9; color: var(--text-muted);
+}
+
+.btn-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  color: inherit;
+}
+
+.btn-icon.edit:hover { background: var(--primary-color); color: white; }
+.btn-icon.delete:hover { background: #fee2e2; color: var(--danger-color); }
+
+/* Responsif Mobile */
+@media (max-width: 600px) {
+  .list-headers { display: none; }
+  .book-item {
+    grid-template-columns: 1fr; /* Stack di HP */
+    gap: 10px;
+    text-align: center;
+  }
+  .action-buttons { justify-content: center; margin-top: 10px; }
+}
+
+/* Detail Page */
+.detail-page { text-align: center; }
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
